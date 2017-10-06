@@ -12,6 +12,31 @@
         return null;
     }
 
+@Override
+    @Transactional
+    public Item addBid(BidDTO bidDTO) {
+
+        Item item = itemsRepository.findOne(bidDTO.getItemId());
+
+        Bid bid = Bid.builder()
+                    .item(item)
+                    .bidAmount(bidDTO.getBidAmount())
+                    .build();
+
+        item.addOrUpdateRelation(bid);
+
+        itemsRepository.save(item);
+
+        return item;
+    }
+
+public void addOrUpdateRelation(Bid bid){
+        if(this.bids == null){
+            this.bids = new HashSet<>();
+        }
+        this.bids.add(bid);
+    }
+
 To fetch the child entities following needs to be done:
 1. at method level add @Transactional(readOnly = true)
 2. call item.getBids().size(); so that child list is fetched
