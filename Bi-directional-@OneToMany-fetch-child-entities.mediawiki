@@ -29,7 +29,7 @@
 
         return item;
     }
-{
+
 addOrUpdateRelation(Bid bid){
         if(this.bids == null){
             this.bids = new HashSet<>();
