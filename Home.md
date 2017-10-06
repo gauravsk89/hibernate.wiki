@@ -1,4 +1,6 @@
-Uni-directional OneToMany
+Optional Uni-directional OneToMany
+
+[Optional means row can exist with null value in foreign key column]
 
 
 Parent Class : Item.class
