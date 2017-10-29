@@ -26,7 +26,7 @@ BIDS table has a FK pointing to PK of ITEM table.
 Item entity has a collection reference to Bids 
 
     @OneToMany(cascade = CascadeType.ALL, fetch = FetchType.EAGER)
-    @JoinColumn(name = "ITEM_ID")
+    @JoinColumn(name = "ITEM_ID", nullable = false)
     private Set<Bid> bids;
 
 Since this is uni-directional association, so Bids entity has no reference back to Item class.
