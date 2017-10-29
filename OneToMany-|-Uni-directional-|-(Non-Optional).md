@@ -1,6 +1,7 @@
 Non-Optional Uni-directional OneToMany
 
 **Scenario:**
+
 In Online bidding system an item can have 0...n bids associated to it.
 And in this case association is kept as Unidirectional, but in real life in most cases it would be bi-directional (we may want to navigate to the item a bid belongs to).
 
@@ -49,7 +50,7 @@ A convenience method has been added in Item entity to update the association bet
 	
 **Persistence Logic:**
 
-	@Override
+    @Override
     @Transactional
     public Item addBidToItem(BidDTO bidDTO) {
 
