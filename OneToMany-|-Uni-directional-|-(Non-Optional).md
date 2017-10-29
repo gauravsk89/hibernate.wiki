@@ -1,6 +1,6 @@
 Non-Optional Uni-directional OneToMany
 
-Scenario:
+**Scenario:**
 In Online bidding system an item can have 0...n bids associated to it.
 And in this case association is kept as Unidirectional, but in real life in most cases it would be bi-directional (we may want to navigate to the item a bid belongs to).
 
@@ -20,7 +20,7 @@ BIDS table has a FK pointing to PK of ITEM table.
 		ITEM_ID			(FK)
 
 		
-Entities:
+**Entities:**
 
 Item entity has a collection reference to Bids 
 
@@ -28,7 +28,6 @@ Item entity has a collection reference to Bids
     @JoinColumn(name = "ITEM_ID")
     private Set<Bid> bids;
 
-***
 Since this is uni-directional association, so Bids entity has no reference back to Item class.
 But since an entity should be exact replica of respective table, so Bids entity needs to have a field corresponding to ITEM_ID column (FK) in BIDS table.
 
@@ -48,7 +47,7 @@ A convenience method has been added in Item entity to update the association bet
     } 
 
 	
-Persistence Logic:
+**Persistence Logic:**
 
 	@Override
     @Transactional
