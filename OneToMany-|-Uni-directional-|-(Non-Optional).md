@@ -9,15 +9,15 @@ Since this relation is not a Optional one, so on database FK is used to relate t
 BIDS table has a FK pointing to PK of ITEM table.
 
 	ITEM
-		ID					(PK)
-		NAME				NOT NULL
+		ID			(PK)
+		NAME			NOT NULL
 		INITIAL_AMOUNT		NOT NULL
-		SELLER_ID			NOT NULL
+		SELLER_ID		NOT NULL
 
 	BIDS
-		ID					(PK)
-		AMOUNT				NOT	 NULL
-		ITEM_ID				(FK)
+		ID			(PK)
+		AMOUNT			NOT NULL
+		ITEM_ID			(FK)
 
 		
 Entities:
