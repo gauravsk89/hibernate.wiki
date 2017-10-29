@@ -39,7 +39,8 @@ This reference is just a primitive holding the value of ITEM_ID, *** please note
 
 	
 A convenience method has been added in Item entity to update the association between the two entities.
-	public void addOrUpdateBids(Bid bid){
+
+    public void addOrUpdateBids(Bid bid){
         if(this.bids == null){
             this.bids = new HashSet<>();
         }
