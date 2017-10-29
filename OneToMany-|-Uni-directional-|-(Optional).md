@@ -43,6 +43,7 @@ Since this is uni-directional association and that too optional, so Bid entity h
 **inverseJoinColumns : tells name of the column that should be mapped with PK of other entity (entity defined with set Set<Bid> i.e. Bid entity in this case)**
 
 **So basically these name are not the names of entities, but these are the names of the columns of the Join table.**
+
 To test that if we swap the names in annotation like given below.
     @JoinTable(name = "ITEM_BID_REL", joinColumns = @JoinColumn(name = "BID_ID"),
                 inverseJoinColumns = @JoinColumn(name = "ITEM_ID"))
