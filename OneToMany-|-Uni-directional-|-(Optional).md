@@ -37,9 +37,13 @@ Since this is uni-directional association and that too optional, so Bid entity h
 **@JoinTable explained:**
 
 **name : signifies the join table**
+
 **joinColumns : tells name of the column that should be mapped with PK of this entity (entity inside which @JoinTable is defined)**
+
 **inverseJoinColumns : tells name of the column that should be mapped with PK of other entity (entity defined with set Set<Bid> i.e. Bid entity in this case)**
+
 **So basically these name are not the names of entities, but these are the names of the columns of the Join table.**
+
 	
 A convenience method has been added in Item entity to update the association between the two entities.
 	public void addOrUpdateBids(Bid bid){
