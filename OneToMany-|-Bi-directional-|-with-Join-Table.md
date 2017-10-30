@@ -41,7 +41,8 @@ Bid entity has a reference back to Item entity.
 **Hence using @OneToMany in Item class and @OneToOne in Bid class.**
 	
 A convenience method has been added in Item entity to update the association between the two entities.
-	public void addOrUpdateBids(Bid bid){
+
+    public void addOrUpdateBids(Bid bid){
         if(this.bids == null){
             this.bids = new HashSet<>();
         }
