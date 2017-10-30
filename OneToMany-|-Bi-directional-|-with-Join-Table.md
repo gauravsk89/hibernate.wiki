@@ -52,6 +52,8 @@ A convenience method has been added in Item entity to update the association bet
 	
 **Persistence Logic:**
 
+CRUD logic same as OneToMany Bidirectional with FK (without Join Table)
+
     @Override
     @Transactional
     public Item addBidToItem(BidDTO bidDTO) {
