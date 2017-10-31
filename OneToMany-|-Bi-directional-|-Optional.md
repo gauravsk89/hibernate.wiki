@@ -2,7 +2,18 @@
 
 OneToMany Bidirectional (with Join Table)
 
-In Online bidding system an item can have 0...n bids associated to it. And we want to be able to navigate from either ends of association.
+In Online bidding system a user can buy 0..n items and an item can be bought by only once and by only one bidder.
+
+Since there are chances that an item may not be bought at all, hence this association is optional.
+That's why we are using a Join table here.
+
+
+	USR
+		ID			(PK)
+		FIRST_NAME		NOT NULL
+		LAST_NAME		NOT NULL
+		EMAIL_ID		NOT NULL
+		ADDR_ID		        NOT NULL
 
 
 	ITEM
@@ -11,42 +22,39 @@ In Online bidding system an item can have 0...n bids associated to it. And we wa
 		INITIAL_AMOUNT		NOT NULL
 		SELLER_ID		NOT NULL
 
-	BID
-		ID			(PK)
-		AMOUNT			NOT NULL
-		
-	ITEM_BID_REL
-		ITEM_ID			(PK) [FK TO ITEM Table]
-		BID_ID			(PK) [FK TO BID Table]
+	ITEM_BUYER
+		ITEM_ID			(PK)       [FK TO ITEM Table]
+		BUYER_ID		NOT NULL   [FK TO BID Table]
 
 		
 **Entities:**
 
-Item entity has a collection reference to Bids 
+User entity has a collection reference to bought Items 
 
-    @OneToMany(cascade = CascadeType.ALL, fetch = FetchType.EAGER)
-    @JoinTable(name = "ITEM_BID_REL", joinColumns = @JoinColumn(name = "ITEM_ID"),
-                inverseJoinColumns = @JoinColumn(name = "BID_ID"))
-    private Set<Bid> bids;
+    @OneToMany(mappedBy= "buyer", fetch= FetchType.EAGER, cascade = CascadeType.ALL)
+    private Set<Item> boughtItems;
 
 
-Bid entity has a reference back to Item entity.
+Item entity has a reference back to User entity (buyer).
 
-    @OneToOne(cascade = CascadeType.ALL, fetch = FetchType.EAGER)
-    @JoinTable(name = "ITEM_BID_REL", joinColumns = @JoinColumn(name = "BID_ID"),
-            inverseJoinColumns = @JoinColumn(name = "ITEM_ID"))
-    private Item item;
+    @OneToOne(fetch = FetchType.EAGER)
+    @JoinTable(name = "ITEM_BUYER",
+                joinColumns = @JoinColumn(name = "ITEM_ID"),
+                inverseJoinColumns = @JoinColumn(name = "BUYER_ID"))
+    private User buyer;
 
-**since an Item can have 0...n bids for it, but a particular bid can be applied on a single item.**
-**Hence using @OneToMany in Item class and @OneToOne in Bid class.**
+**since a user can buy 0...n items, but a particular item can be bought by one and only one user.**
+**Hence using @OneToMany in User class and @OneToOne in Item class.**
 	
 A convenience method has been added in Item entity to update the association between the two entities.
 
-    public void addOrUpdateBids(Bid bid){
-        if(this.bids == null){
-            this.bids = new HashSet<>();
+    public void addBuyer(User buyer){
+        this.setBuyer(buyer);
+
+        if(buyer.getBoughtItems() == null){
+            buyer.setBoughtItems(new HashSet<>());
         }
-        this.getBids().add(bid);
+        buyer.getBoughtItems().add(this);
     } 
 
 	
@@ -56,16 +64,13 @@ CRUD logic same as OneToMany Bidirectional with FK (without Join Table)
 
     @Override
     @Transactional
-    public Item addBidToItem(BidDTO bidDTO) {
+    public void addBuyerToItem(ItemDTO itemDto) {
 
-        Item item = itemsRepository.findOne(bidDTO.getItemId());
+        Item item = itemsRepository.findOne(itemDto.getItemId());
 
-        Bid bid = Bid.builder()
-                    .bidAmount(bidDTO.getAmount())
-                    .build();
+        User user = userRepository.findOne(itemDto.getBuyerId());
 
-        item.addOrUpdateBids(bid);
+        item.addBuyer(user);
+
         itemsRepository.save(item);
-
-        return item;
     }
